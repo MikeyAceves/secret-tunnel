@@ -29,14 +29,14 @@ export function AuthProvider({ children }) {
       const response = await fetch(API + "/authenticate", {
         headers: { Authorization: `Bearer ${token}` },
       });
-      if (!response.ok) throw Error("Failed to Authenticate.");
+      if (!response.ok) throw Error("Authentication failed.");
       setLocation("TUNNEL");
     } catch (e) {
       console.error(e);
     }
   }
 
-  const value = { signup, authenticate, location };
+  const value = { location };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
